@@ -11,51 +11,47 @@ This Lovelace custom card displays pollen information provided by Pollen Informa
 
 The easiest way to install it is through [HACS (Home Assistant Community Store)](https://github.com/hacs/frontend),
 search for *Pollen Information* in the Frontend section and select Pollen Information for Hungary.<br />
-If you are not using HACS, you may download plolen-hu-card.js and put it into
+If you are not using HACS, you may download pollen-hu-card.js and put it into
 homeassistant_config_dir/www/community/pollen-hu-card/ directory.<br />
 
-### Lovelace UI configuration
+### Configuration
 
-Please add the card to the resources in configuration.yaml:
+Add the card from the card picker of the dashboard, and set it up in the visual editor. Clicking a pollen opens its history.
 
-```
-resources:
-  - {type: module, url: '/hacsfiles/pollen-hu-card/pollen-hu-card.js'}
-```
+If you are not using HACS, please add the card to the resources first (Settings > Dashboards > Resources), with the URL
+`/local/community/pollen-hu-card/pollen-hu-card.js` and the type JavaScript module.
 
 ### Options
-
-#### Card options
 
 | Name             | Type         | Required     | Default                 | Description                         |
 | ---------------- | ------------ | ------------ | ----------------------- | ----------------------------------- |
 | type             | string       | **required** |                         | `custom:pollen-hu-card`             |
-| title            | string       | optional     | `Pollens`               | title                               |
-| sensor_name      | string       | optional     | `pollen_hu`             | name of the sensor                  |
+| entity           | string       | optional     | `sensor.pollen_hu`      | the summary sensor of the integration |
+| title            | string       | optional     | `Pollens` / `Pollenek`  | title, by default in the language of Home Assistant |
 | above_level      | integer      | optional     | `2`                     | display pollens above level (see below) |
+| no_pollens_label | string       | optional     | `No pollens` / `Nincs jelentős pollen` | text when no pollen is above the level |
+| sensor_name      | string       | optional     | `pollen_hu`             | name of the sensor without `sensor.`, kept for older configurations. Use `entity` instead. |
 
-Value mappings for above_level (source: [ÁNTSZ](https://efop180.antsz.hu/polleninformaciok/)):
+Value mappings for above_level (source: [NNGYK](https://ugyvitel.nngyk.gov.hu/kornyezetegeszsegugy/)):
 
-| Description | Concentration level | Icon color |
-| ----------- | ------------------- | ---------- |
-| not present | 0                   | grey       |
-| low         | 1                   | green      |
-| medium      | 2                   | yellow     |
-| high        | 3                   | orange     |
-| very high   | 4                   | red        |
+| Description | Concentration level | Color  |
+| ----------- | ------------------- | ------ |
+| not present | 0                   |        |
+| low         | 1                   | green  |
+| medium      | 2                   | yellow |
+| high        | 3                   | orange |
+| very high   | 4                   | red    |
 
-Please find below an example of ui-lovelace.yaml card entry:
+Example:
 
 ```yaml
-    cards:
-      - type: custom:pollen-hu-card
-        above_level: 1
-        title: Pollenek
+type: custom:pollen-hu-card
+entity: sensor.pollen_hu
+above_level: 0
+title: Pollenek
 ```
-Pollen information with above_level=0:
 
-![Pollen above_level](https://raw.githubusercontent.com/amaximus/pollen-hu-card/main/pollen0.png)
-
+![Pollen card](https://raw.githubusercontent.com/amaximus/pollen-hu-card/main/pollen0.png)
 
 ## Thanks
 
